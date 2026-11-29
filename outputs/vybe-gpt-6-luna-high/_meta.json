@@ -1,0 +1,13 @@
+{
+  "system": "vybe-gpt-6-luna-high",
+  "product": "Vybe (z-ai/glm-style agent, YouTube Music catalog)",
+  "model": "openai/gpt-6-luna",
+  "effort": "high",
+  "temperature": 0.7,
+  "web_search": true,
+  "playlist_length": 10,
+  "runs_per_case": 1,
+  "vybe_git": "7f478da-dirty",
+  "run_date": "2026-11-29",
+  "mean_agent_cost_usd_per_case": 0.0028
+}

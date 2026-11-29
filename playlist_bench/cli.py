@@ -28,6 +28,8 @@ def main() -> None:
     p.add_argument("--system")
     p.add_argument("--markdown", action="store_true")
 
+    sub.add_parser("leaderboard", help="one Markdown line per system, best first")
+
     p = sub.add_parser("sanity", help="judge self-check on one case")
     p.add_argument("case")
 
@@ -46,6 +48,9 @@ def main() -> None:
     elif a.command == "table":
         from .judge import format_table, load_results
         print(format_table([r for r in load_results() if not a.system or r["system"] == a.system], a.markdown))
+    elif a.command == "leaderboard":
+        from .judge import format_leaderboard, load_results
+        print(format_leaderboard(load_results()))
     elif a.command == "sanity":
         from .sanity import run
         run(a.case)

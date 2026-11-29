@@ -1,0 +1,12 @@
+{
+  "system": "vybe-claude-haiku-5.5-high-noweb-maxtokens4000",
+  "product": "Vybe (agent, YouTube Music catalog)",
+  "model": "anthropic/claude-haiku-5.5",
+  "effort": "high",
+  "temperature": 0.7,
+  "web_search": false,
+  "playlist_length": 10,
+  "runs_per_case": 1,
+  "vybe_git": "6f2b836-dirty",
+  "run_date": "2026-11-28"
+}

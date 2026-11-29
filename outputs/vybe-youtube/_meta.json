@@ -1,0 +1,10 @@
+{
+  "label": "youtube",
+  "git": "7688b59-dirty",
+  "model": "openai/gpt-oss-120b:nitro",
+  "mode": "standard",
+  "length": 10,
+  "temperature": 0.7,
+  "tavily_enabled": true,
+  "timestamp": "2026-11-22T17:33:18+00:00"
+}

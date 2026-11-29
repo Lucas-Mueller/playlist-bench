@@ -142,3 +142,22 @@ def format_table(rows: list[dict], markdown: bool = False) -> str:
         return "\n".join(lines)
     widths = [max(len(r[i]) for r in table) for i in range(len(table[0]))]
     return "\n".join("  ".join(v.ljust(w) for v, w in zip(r, widths)) for r in table)
+
+
+def format_leaderboard(rows: list[dict]) -> str:
+    """One line per system, best first. Only compare rows scored by the same judge and prompt version."""
+    import json as _json
+    from .common import OUTPUTS_DIR as OUT
+    scored = [r for r in rows if r["score"] is not None]
+    out = ["| system | mean | cases | model | web search | judge |", "|---|---|---|---|---|---|"]
+    by_sys: dict[str, list[dict]] = {}
+    for r in scored:
+        by_sys.setdefault(r["system"], []).append(r)
+    for s, rs in sorted(by_sys.items(), key=lambda kv: -statistics.mean(r["score"] for r in kv[1])):
+        meta_path = OUT / s / "_meta.json"
+        meta = _json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        web = {True: "yes", False: "no"}.get(meta.get("web_search"), "")
+        j = rs[0]
+        out.append(f'| {s} | {statistics.mean(r["score"] for r in rs):.2f} | {len({r["case"] for r in rs})} | '
+                   f'{meta.get("model", "")} | {web} | {j["judge_model"]} v{j["judge_prompt_version"]} |')
+    return "\n".join(out)

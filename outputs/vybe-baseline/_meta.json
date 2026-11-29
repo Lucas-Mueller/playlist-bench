@@ -1,0 +1,10 @@
+{
+  "label": "baseline",
+  "git": "c7f7d9a-dirty",
+  "model": "openai/gpt-oss-120b:nitro",
+  "mode": "standard",
+  "length": 10,
+  "temperature": 0.7,
+  "tavily_enabled": true,
+  "timestamp": "2026-11-22T14:16:08+00:00"
+}

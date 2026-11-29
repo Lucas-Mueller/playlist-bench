@@ -58,6 +58,15 @@ Scores are only comparable when the **judge model and prompt version** match; bo
 
 Put what you did in `outputs/<system>/_meta.json` (model, tools such as web search on/off, settings, runs per case) so results can be interpreted and reproduced.
 
+## Results so far
+
+[LEADERBOARD.md](LEADERBOARD.md) holds the existing results, all from the author's own system, **Vybe** (an LLM DJ agent that verifies each pick against a streaming catalog), so treat them with that conflict of interest in mind. They include:
+
+- Twelve models run through the same agent, with web search on (`vybe-<model>`) and a few with it off (`*-noweb`). Some `-noweb` runs are partial (fewer than 54 cases) because they hit a cost limit.
+- Early Vybe versions (`vybe-baseline*`, `vybe-harness-v2`, `vybe-youtube`) on 12 to 36 cases, and `dummy-perfect`, the reference itself, as the ceiling. The early runs used a different catalog and an earlier agent, so they are history, not competitors.
+
+All were judged by `anthropic/claude-sonnet-5.5` with prompt version 1.
+
 ## Submitting results
 
 Open a PR adding `outputs/<system>/` (with `_meta.json`) and, optionally, your `results/<system>.jsonl`. See [CONTRIBUTING.md](CONTRIBUTING.md).
