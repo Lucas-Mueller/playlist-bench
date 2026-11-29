@@ -67,6 +67,9 @@ Put what you did in `outputs/<system>/_meta.json` (model, tools such as web sear
 
 All were judged by `anthropic/claude-sonnet-5.5` with prompt version 1.
 
+- **The system itself:** [systems/vybe/](systems/vybe/) is a snapshot of the Vybe agent (prompt, tool loop, catalog lookup) with an adapter, so these runs can be reproduced or compared against.
+- **Model comparison:** `results/benchmark/*.json` holds the per-case data (picks, score, judge reasoning, cost, latency, tokens) for each model, without agent traces. [notebooks/benchmark.ipynb](notebooks/benchmark.ipynb) turns it into the charts (`pip install -e '.[notebook]'`, then open it); it only reads the saved files.
+
 ## Submitting results
 
 Open a PR adding `outputs/<system>/` (with `_meta.json`) and, optionally, your `results/<system>.jsonl`. See [CONTRIBUTING.md](CONTRIBUTING.md).

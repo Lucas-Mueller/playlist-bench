@@ -1,0 +1,7 @@
+python-dotenv==1.2.4
+openai==3.57.0
+tavily-python==0.8.5
+httpx==0.28.1
+rich==15.0.0
+ytmusicapi==1.12.4
+pydantic>=2
