@@ -1,0 +1,19 @@
+id: reggae_classics
+request: 'classic late-60s and early-70s Jamaican reggae, ska and rocksteady for a hot afternoon: the roots of it all, soulful and upbeat'
+genre: world
+reference:
+  name: The Harder They Come (soundtrack)
+  source: Perry Henzell (Island Records)
+  url: https://en.wikipedia.org/wiki/The_Harder_They_Come_(soundtrack)
+  snapshot_date: '1972-07-07'
+  tracks:
+  - Jimmy Cliff - You Can Get It If You Really Want
+  - Scotty - Draw Your Brakes
+  - The Melodians - Rivers of Babylon
+  - Jimmy Cliff - Many Rivers to Cross
+  - The Maytals - Sweet and Dandy
+  - Jimmy Cliff - The Harder They Come
+  - The Slickers - Johnny Too Bad
+  - Desmond Dekker - 007 (Shanty Town)
+  - The Maytals - Pressure Drop
+  - Jimmy Cliff - Sitting in Limbo

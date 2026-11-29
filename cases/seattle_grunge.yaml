@@ -1,0 +1,22 @@
+id: seattle_grunge
+request: 'early-90s Seattle, twenty-somethings in flannel and rainy apartments: grunge and alternative rock with a few tender acoustic songs. Heavy, moody and romantic'
+genre: rock
+reference:
+  name: Singles (soundtrack)
+  source: Cameron Crowe film soundtrack (Epic)
+  url: https://en.wikipedia.org/wiki/Singles_(soundtrack)
+  snapshot_date: '1992-06-30'
+  tracks:
+  - Alice in Chains - Would?
+  - Pearl Jam - Breath
+  - Chris Cornell - Seasons
+  - Paul Westerberg - Dyslexic Heart
+  - The Lovemongers - The Battle of Evermore
+  - Mother Love Bone - Chloe Dancer/Crown of Thorns
+  - Soundgarden - Birth Ritual
+  - Pearl Jam - State of Love and Trust
+  - Mudhoney - Overblown
+  - Paul Westerberg - Waiting for Somebody
+  - The Jimi Hendrix Experience - May This Be Love
+  - Screaming Trees - Nearly Lost You
+  - The Smashing Pumpkins - Drown

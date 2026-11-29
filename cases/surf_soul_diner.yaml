@@ -1,0 +1,22 @@
+id: surf_soul_diner
+request: 'a 90s Los Angeles diner and a late-night drive: twangy 60s surf guitar, 70s funk and soul, and old rock''n''roll and country oddities. Cool, retro and a little dangerous'
+genre: rock
+reference:
+  name: Pulp Fiction (soundtrack)
+  source: Quentin Tarantino and Karyn Rachtman (MCA)
+  url: https://en.wikipedia.org/wiki/Pulp_Fiction_(soundtrack)
+  snapshot_date: '1994-09-27'
+  tracks:
+  - Dick Dale & His Del-Tones - Misirlou
+  - Kool & the Gang - Jungle Boogie
+  - Al Green - Let's Stay Together
+  - The Tornadoes - Bustin' Surfboards
+  - Ricky Nelson - Lonesome Town
+  - Dusty Springfield - Son of a Preacher Man
+  - The Centurians - Bullwinkle Part II
+  - Chuck Berry - You Never Can Tell
+  - Urge Overkill - Girl, You'll Be a Woman Soon
+  - Maria McKee - If Love Is a Red Dress (Hang Me in Rags)
+  - The Revels - Comanche
+  - The Statler Brothers - Flowers on the Wall
+  - The Lively Ones - Surf Rider

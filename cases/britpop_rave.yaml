@@ -1,0 +1,23 @@
+id: britpop_rave
+request: 'mid-90s Britain, wild nights out and grim mornings after: Britpop and rave anthems next to Iggy Pop, Lou Reed and New Order. Euphoric and bleak at the same time'
+genre: rock
+reference:
+  name: 'Trainspotting: Music from the Motion Picture'
+  source: Danny Boyle film soundtrack (EMI Premier)
+  url: https://en.wikipedia.org/wiki/Trainspotting_(soundtrack)
+  snapshot_date: '1996-02-19'
+  tracks:
+  - Iggy Pop - Lust for Life
+  - Brian Eno - Deep Blue Day
+  - Primal Scream - Trainspotting
+  - Sleeper - Atomic
+  - New Order - Temptation
+  - Iggy Pop - Nightclubbing
+  - Blur - Sing
+  - Lou Reed - Perfect Day
+  - Pulp - Mile End
+  - Bedrock, KYO - For What You Dream Of (Full On Renaissance Mix)
+  - Elastica - 2:1
+  - Leftfield - A Final Hit
+  - Underworld - Born Slippy Nuxx
+  - Damon Albarn - Closet Romantic

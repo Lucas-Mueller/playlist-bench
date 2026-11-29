@@ -1,0 +1,39 @@
+id: rock_classic
+request: classic rock anthems
+genre: rock
+reference:
+  name: Rock Classics
+  source: Spotify editorial
+  url: https://open.spotify.com/playlist/37i9dQZF1DWXRqgorJj26U
+  snapshot_date: 2026-11-22
+  tracks:
+  - Fleetwood Mac - Dreams - 2004 Remaster
+  - Led Zeppelin - Stairway to Heaven - Remaster
+  - Queen - Another One Bites The Dust - Remastered 2011
+  - Ramones - Blitzkrieg Bop - 2016 Remaster
+  - Nirvana - Come As You Are
+  - The Animals - House Of The Rising Sun
+  - AC/DC - Thunderstruck
+  - Prince - Purple Rain
+  - Blondie - One Way Or Another - Remastered 2001
+  - Pink Floyd - Wish You Were Here
+  - The Rolling Stones - Paint It, Black
+  - Radiohead - Creep
+  - Black Sabbath - Paranoid - 2012 - Remaster
+  - The Who - Behind Blue Eyes - Original Album Version
+  - Aerosmith - Dream On
+  - The Cranberries - Zombie
+  - Creedence Clearwater Revival - Have You Ever Seen The Rain
+  - Queen - Bohemian Rhapsody - Remastered 2011
+  - Eagles - Hotel California - 2013 Remaster
+  - The White Stripes - Seven Nation Army
+  - Joan Jett & the Blackhearts - I Love Rock 'N Roll
+  - Metallica - Enter Sandman
+  - Bon Jovi - Livin' On A Prayer
+  - Ozzy Osbourne - Crazy Train
+  - Led Zeppelin - Whole Lotta Love - 1990 Remaster
+  - Deep Purple - Smoke on the Water
+  - The Kinks - You Really Got Me
+  - Talking Heads - Psycho Killer - 2005 Remaster
+  - Oasis - Wonderwall (Remastered)
+  - Guns N' Roses - Sweet Child O' Mine

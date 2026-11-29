@@ -1,0 +1,39 @@
+id: country
+request: today's top country songs
+genre: roots
+reference:
+  name: Hot Country
+  source: Spotify editorial
+  url: https://open.spotify.com/playlist/37i9dQZF1DX1lVhptIYRda
+  snapshot_date: 2026-11-22
+  tracks:
+  - Ella Langley - Choosin' Texas
+  - Morgan Wallen - Been By Now
+  - Shaboozey, Leon Bridges - Burn it Down (feat. Leon Bridges)
+  - Cody Johnson - Take Me Back (Leave Me There)
+  - Megan Moroney - Say When
+  - Jordan Davis - Mess
+  - Vincent Mason - What You Want
+  - Kacey Musgraves - The Vacation Song
+  - Tucker Wetmore - Sunburn
+  - Zach John King - Get To Drinkin'
+  - Blake Whiten - Bet On That
+  - Miranda Lambert, Ella Langley - Snakeskin Boots
+  - Max McNown - Done For
+  - Lainey Wilson - Just A Woman
+  - Jason Aldean - Don’t Tell On Me
+  - Kameron Marlowe - Tell By Now
+  - Riley Green, Hannah McFarland - Go Again
+  - Stephen Wilson Jr., Chris Stapleton - I'm a Song (feat. Chris Stapleton)
+  - Luke Combs - Be By You
+  - Koe Wetzel, Ella Langley - Jaded (feat. Ella Langley)
+  - Warren Zeiders, Bellah Mae - Overrated
+  - Cameron Whitcomb - Want For Nothing
+  - STELLA LEFTY - Boston
+  - 'Morgan Wallen, Grand Theft Auto VI - Last Thing You Need (from GTAVI: The Album)'
+  - Mumford & Sons, Chris Stapleton - Here (with Chris Stapleton)
+  - Brothers Osborne, Cody Johnson - Born and Raised Hell (Feat. Cody Johnson) - EDIT
+  - Corey Kent - Empty Words
+  - Ella Langley - Be Her
+  - Waylon Wyatt, Carter Faith - I'm Sorry But I Love You
+  - Kameron Marlowe - No Need For Leavin'

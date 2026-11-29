@@ -1,0 +1,20 @@
+id: la_punk
+request: 'early-80s Los Angeles hardcore punk for a nihilistic night drive through empty streets: fast, snotty and funny, with a bit of Chicano punk and surf-tinged weirdness'
+genre: rock
+reference:
+  name: Repo Man (soundtrack)
+  source: Alex Cox film soundtrack (San Andreas Records)
+  url: https://en.wikipedia.org/wiki/Repo_Man_(soundtrack)
+  snapshot_date: '1984'
+  tracks:
+  - Iggy Pop - Repo Man
+  - Black Flag - TV Party
+  - Suicidal Tendencies - Institutionalized
+  - Circle Jerks - Coup d'État
+  - The Plugz - El Clavo y la Cruz
+  - Burning Sensations - Pablo Picasso
+  - Fear - Let's Have a War
+  - Circle Jerks - When the Shit Hits the Fan
+  - The Plugz - Secret Agent Man
+  - Juicy Bananas - Bad Man
+  - The Plugz - Reel Ten

@@ -1,0 +1,19 @@
+id: motown_reunion
+request: 'old college friends reunited for a weekend in 1983, cooking together and dancing in the kitchen: 60s Motown, soul and the rock they grew up with. Warm, nostalgic and bittersweet'
+genre: rnb_soul
+reference:
+  name: 'The Big Chill: Original Motion Picture Soundtrack'
+  source: Lawrence and Meg Kasdan film soundtrack (Motown)
+  url: https://en.wikipedia.org/wiki/The_Big_Chill_(film)
+  snapshot_date: 1983-09
+  tracks:
+  - Marvin Gaye - I Heard It Through the Grapevine
+  - The Temptations - My Girl
+  - The Young Rascals - Good Lovin'
+  - The Miracles - The Tracks of My Tears
+  - Three Dog Night - Joy to the World
+  - The Temptations - Ain't Too Proud to Beg
+  - Aretha Franklin - (You Make Me Feel Like) A Natural Woman
+  - Smokey Robinson & The Miracles - I Second That Emotion
+  - Procol Harum - A Whiter Shade of Pale
+  - The Exciters - Tell Him

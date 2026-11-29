@@ -1,0 +1,24 @@
+id: bollywood_retro
+request: 'golden-age Indian film songs from the 60s and 70s, mostly Hindi with a little Tamil: playful, groovy and dramatic, with go-go beats, surf guitar and lush strings. Kitsch and joyful, for a colourful party'
+genre: world
+reference:
+  name: Doob Doob O' Rama (Filmsongs from Bollywood)
+  source: German crate-digger compilation (1999)
+  url: https://musicbrainz.org/release/df23e7c8-d4df-43ed-bf2d-838f221a8248
+  snapshot_date: '1999'
+  tracks:
+  - Lata Mangeshkar - Sona Lai Ja Re
+  - Mohammed Rafi - Jaan Pehechan Ho
+  - Kamal Haasan, Sridevi - Nari Kathai
+  - Asha Bhosle - Piya Tu Ab To Aaja
+  - Asha Bhosle - Mujhe Maar Daalo
+  - Sharda - Baat Zara Hai Aapas Ki
+  - S. Janaki - Ponmeni
+  - S. Janaki - Isaiyarasi
+  - Asha Bhosle - Yaar Dildar Tujhe Kaisa Chahiye
+  - Asha Bhosle - Bolo Bolo Kuchh To Bolo
+  - S. Janaki - Unakkum Enakkum
+  - Kishore Kumar - Doob Doob Jata Hoon
+  - Kishore Kumar - Mere Sapnon Ki Rani
+  - Lata Mangeshkar - Chanda Hai Tu Mera Suraj Hai Tu
+  - Asha Bhosle - Karle Pyar Karle

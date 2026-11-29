@@ -1,0 +1,27 @@
+[project]
+name = "playlist-bench"
+version = "0.1.0"
+description = "A harness-agnostic benchmark for AI playlist generation, judged against expert-curated playlists"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["openai>=1.40", "pyyaml>=6", "python-dotenv>=1"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+playlist-bench = "playlist_bench.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["playlist_bench"]
+
+[tool.setuptools.package-data]
+playlist_bench = ["judge_prompt.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

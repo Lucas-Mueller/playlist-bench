@@ -1,0 +1,24 @@
+id: rock_tour_70s
+request: 'on the tour bus with a rock band in 1973: early-70s rock, soulful singer-songwriters and southern rock, a mix of big riffs and tender singalongs. Nostalgic, warm and in love with music'
+genre: rock
+reference:
+  name: Almost Famous (soundtrack)
+  source: Cameron Crowe film soundtrack (DreamWorks)
+  url: https://en.wikipedia.org/wiki/Almost_Famous_(soundtrack)
+  snapshot_date: '2000-09-12'
+  tracks:
+  - Simon & Garfunkel - America
+  - The Who - Sparks
+  - Todd Rundgren - It Wouldn't Have Made Any Difference
+  - 'Yes - I''ve Seen All Good People: Your Move'
+  - The Beach Boys - Feel Flows
+  - Rod Stewart - Every Picture Tells a Story
+  - The Seeds - Mr. Farmer
+  - The Allman Brothers Band - One Way Out
+  - Lynyrd Skynyrd - Simple Man
+  - Led Zeppelin - That's the Way
+  - Elton John - Tiny Dancer
+  - David Bowie - I'm Waiting for the Man
+  - Cat Stevens - The Wind
+  - Clarence Carter - Slip Away
+  - Thunderclap Newman - Something in the Air

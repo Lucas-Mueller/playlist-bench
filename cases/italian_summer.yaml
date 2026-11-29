@@ -1,0 +1,26 @@
+id: italian_summer
+request: 'a slow, sun-drenched summer at a villa in northern Italy in 1983: classical piano and minimalism, Italian pop and Italo disco from the radio, and soft, aching acoustic songs. Romantic, nostalgic and warm'
+genre: classical_ambient
+reference:
+  name: 'Call Me by Your Name: Original Motion Picture Soundtrack'
+  source: Luca Guadagnino film soundtrack (Sony Classical)
+  url: https://en.wikipedia.org/wiki/Call_Me_by_Your_Name:_Original_Motion_Picture_Soundtrack
+  snapshot_date: '2017-11-03'
+  tracks:
+  - 'John Adams, Rolf Hind, Nicolas Hodges - Hallelujah Junction: 1st Movement'
+  - Ryuichi Sakamoto - M.A.Y. in the Backyard
+  - Loredana Bertè - J'adore Venise
+  - Bandolero - Paris Latino
+  - Erik Satie, Frank Glazer - Sonatine bureaucratique
+  - Johann Sebastian Bach, Alessio Bax - Zion hört die Wächter singen
+  - Giorgio Moroder, Joe Esposito - Lady Lady Lady
+  - Maurice Ravel, André Laplante - Une barque sur l'océan
+  - Sufjan Stevens - Futile Devices (Doveman Remix)
+  - Ryuichi Sakamoto - Germination
+  - F. R. David - Words
+  - Marco Armani - È la vita
+  - Sufjan Stevens - Mystery of Love
+  - Franco Battiato - Radio Varsavia
+  - The Psychedelic Furs - Love My Way
+  - Maurice Ravel, Valéria Szervánszky, Ronald Cavaye - Le Jardin féerique
+  - Sufjan Stevens - Visions of Gideon

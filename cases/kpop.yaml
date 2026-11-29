@@ -1,0 +1,39 @@
+id: kpop
+request: current K-pop hits
+genre: pop
+reference:
+  name: K-Pop ON! (온)
+  source: Spotify editorial
+  url: https://open.spotify.com/playlist/37i9dQZF1DX9tPFwDMOaN1
+  snapshot_date: 2026-11-22
+  tracks:
+  - TOMORROW X TOGETHER - Angel Bite
+  - BIGBANG - GiiiRIP
+  - CL - ICONIC
+  - RESCENE - With
+  - ENHYPEN - I Want You
+  - 'JENNIE, Grand Theft Auto VI - Power Trip (from GTAVI: The Album)'
+  - NAYEON - BABY ANGEL
+  - ATEEZ - UP
+  - LNGSHOT - Bananas
+  - NCT DREAM - Boogie Woogie
+  - IVE - Looks Can Kill
+  - D.O. - Darling
+  - YENA - Catch Catch
+  - A2O LITE, A2O - NEON
+  - JISOO - ADDICTED
+  - ILLIT - You’re Under Arrest
+  - BABYMONSTER - DESERVE
+  - Mark Lee - Happiest
+  - ATEEZ - Drip
+  - LISA - Tarantino
+  - CORTIS - REDRED
+  - NMIXX - 긴 소원 (Birthday Wish)
+  - RIIZE - Insomnia
+  - Crush, IU - seesaw (Feat. IU)
+  - ALLDAY PROJECT - CRASH
+  - ONEW - Illusion
+  - MEOVV - GO HARD
+  - WOODZ - Come into my world!
+  - LISA - SaWaDiKa
+  - ENHYPEN - Bloody Paradise
