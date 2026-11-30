@@ -4,11 +4,24 @@
 - Output file: outputs/<system>/<case_id>_<run>.txt -> one "Artist - Title" per line (blank lines and '#' comments ignored)
 - Result file: results/<system>.jsonl -> one judged row per output
 """
+import os
 from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+
+def _find_root() -> Path:
+    """The benchmark folder (the one holding cases/): $PLAYLIST_BENCH_ROOT, else the source checkout this package
+    lives in (editable install), else the current directory (regular `pip install .`, run from the checkout)."""
+    if os.getenv("PLAYLIST_BENCH_ROOT"):
+        return Path(os.environ["PLAYLIST_BENCH_ROOT"]).resolve()
+    for candidate in (Path(__file__).resolve().parent.parent, Path.cwd()):
+        if (candidate / "cases").is_dir():
+            return candidate
+    raise SystemExit("cases/ not found: run from the playlist-bench folder or set PLAYLIST_BENCH_ROOT")
+
+
+ROOT = _find_root()
 CASES_DIR = ROOT / "cases"
 OUTPUTS_DIR = ROOT / "outputs"
 RESULTS_DIR = ROOT / "results"

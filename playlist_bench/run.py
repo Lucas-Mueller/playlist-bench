@@ -43,9 +43,10 @@ def generate(system: str, cmd: str | None, url: str | None, case_ids: list[str],
     out_dir.mkdir(parents=True, exist_ok=True)
     meta = out_dir / "_meta.json"
     if not meta.exists():
-        meta.write_text(json.dumps({
-            "system": system, "adapter": "cmd" if cmd else "url", "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "notes": "Fill in: model, tools used (e.g. web search yes/no), settings, anything needed to reproduce.",
+        meta.write_text(json.dumps({  # fields described in CONTRIBUTING.md; fill in the nulls
+            "system": system, "product": None, "model": None, "web_search": None, "runs_per_case": runs,
+            "run_date": datetime.now(timezone.utc).date().isoformat(), "adapter": "cmd" if cmd else "url",
+            "notes": "settings and anything else needed to reproduce",
         }, indent=2) + "\n", encoding="utf-8")
     for case_id, case in cases.items():
         for run in range(1, runs + 1):

@@ -1,0 +1,8 @@
+{
+  "system": "dummy-perfect",
+  "product": "none: each output is the case's own reference tracklist",
+  "model": null,
+  "web_search": null,
+  "runs_per_case": 1,
+  "notes": "Sanity ceiling on the 12 v1 cases. Judging the reference against itself should score 5; it is not a realistic upper bound for a system."
+}
