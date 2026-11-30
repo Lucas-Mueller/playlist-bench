@@ -80,15 +80,29 @@ def load_results() -> list[dict]:
     return rows
 
 
+def _write_rows(path, rows: list[dict]) -> None:
+    """Write via a temp file so an interrupted run never leaves a truncated results file."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    tmp.replace(path)
+
+
 def judge_all(system: str | None, rejudge: bool, model: str | None = None) -> None:
+    """Judge every output with no valid result from this judge (model + prompt version) yet.
+
+    Rows from other judges are kept. Rows where the judge failed (score None) are retried.
+    --rejudge re-scores everything for this judge, replacing old rows one by one, so stopping halfway loses nothing.
+    """
+    model = model or JUDGE_MODEL
     cases = load_cases()
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     for sys_dir in sorted(p for p in OUTPUTS_DIR.iterdir() if p.is_dir()):
         if system and sys_dir.name != system:
             continue
         result_path = RESULTS_DIR / f"{sys_dir.name}.jsonl"
-        rows = read_rows(result_path) if result_path.exists() and not rejudge else []
-        done = {(r["case"], r["run"]) for r in rows}
+        rows = read_rows(result_path) if result_path.exists() else []
+        same_judge = lambda r: r["judge_model"] == model and str(r["judge_prompt_version"]) == PROMPT_VERSION
+        done = set() if rejudge else {(r["case"], r["run"]) for r in rows if same_judge(r) and r["score"] is not None}
         for path in sorted(sys_dir.glob("*.txt")):
             case_id, _, run = path.stem.rpartition("_")
             case = cases.get(case_id)
@@ -105,14 +119,28 @@ def judge_all(system: str | None, rejudge: bool, model: str | None = None) -> No
             else:
                 out = judge_call(case, candidate, model=model)
                 reasoning, score, cost = out["reasoning"], out["score"], out["cost_usd"]
+            rows = [r for r in rows if not (r["case"] == case_id and r["run"] == run and same_judge(r))]
             rows.append({
                 "system": sys_dir.name, "case": case_id, "run": run, "score": score, "reasoning": reasoning,
                 "failed": failed, "overlap_count": overlap_count(candidate, case["reference"]["tracks"]),
-                "n_tracks": len(candidate), "judge_model": model or JUDGE_MODEL, "judge_prompt_version": PROMPT_VERSION,
+                "n_tracks": len(candidate), "judge_model": model, "judge_prompt_version": PROMPT_VERSION,
                 "judge_cost_usd": round(cost, 5), "judged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             })
-            result_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+            _write_rows(result_path, rows)
             print(f"{sys_dir.name} {case_id} run {run}: {score}")
+
+
+def _by_system_and_judge(rows: list[dict]) -> dict[str, list[dict]]:
+    """Group scored rows per system; a system judged by more than one judge gets one group per judge,
+    labelled 'system [judge vN]', so scores from different judges are never averaged together."""
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        if r["score"] is not None:
+            groups.setdefault((r["system"], r["judge_model"], str(r["judge_prompt_version"])), []).append(r)
+    judges_per_system: dict[str, int] = {}
+    for s, _, _ in groups:
+        judges_per_system[s] = judges_per_system.get(s, 0) + 1
+    return {(s if judges_per_system[s] == 1 else f"{s} [{j} v{v}]"): rs for (s, j, v), rs in sorted(groups.items())}
 
 
 def _cell(scores: list[int]) -> str:
@@ -124,18 +152,12 @@ def _cell(scores: list[int]) -> str:
 
 def format_table(rows: list[dict], markdown: bool = False) -> str:
     """Systems as columns, cases as rows, plus an overall row and the judge each system was scored with."""
-    scored = [r for r in rows if r["score"] is not None]
-    systems = sorted({r["system"] for r in scored})
-    cases = sorted({r["case"] for r in scored})
-    table = [["case"] + systems]
+    groups = _by_system_and_judge(rows)
+    cases = sorted({r["case"] for rs in groups.values() for r in rs})
+    table = [["case"] + list(groups)]
     for c in cases + ["overall"]:
-        table.append([c] + [_cell([r["score"] for r in scored if r["system"] == s and (c == "overall" or r["case"] == c)])
-                            for s in systems])
-    judges = []
-    for s in systems:
-        js = sorted({f'{r["judge_model"]} / prompt v{r["judge_prompt_version"]}' for r in scored if r["system"] == s})
-        judges.append("; ".join(js))
-    table.append(["judge"] + judges)
+        table.append([c] + [_cell([r["score"] for r in rs if c == "overall" or r["case"] == c]) for rs in groups.values()])
+    table.append(["judge"] + [f'{rs[0]["judge_model"]} / prompt v{rs[0]["judge_prompt_version"]}' for rs in groups.values()])
     if markdown:
         lines = ["| " + " | ".join(table[0]) + " |", "|" + "---|" * len(table[0])]
         lines += ["| " + " | ".join(r) + " |" for r in table[1:]]
@@ -146,18 +168,13 @@ def format_table(rows: list[dict], markdown: bool = False) -> str:
 
 def format_leaderboard(rows: list[dict]) -> str:
     """One line per system, best first. Only compare rows scored by the same judge and prompt version."""
-    import json as _json
-    from .common import OUTPUTS_DIR as OUT
-    scored = [r for r in rows if r["score"] is not None]
     out = ["| system | mean | cases | model | web search | judge |", "|---|---|---|---|---|---|"]
-    by_sys: dict[str, list[dict]] = {}
-    for r in scored:
-        by_sys.setdefault(r["system"], []).append(r)
-    for s, rs in sorted(by_sys.items(), key=lambda kv: -statistics.mean(r["score"] for r in kv[1])):
-        meta_path = OUT / s / "_meta.json"
-        meta = _json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
-        web = {True: "yes", False: "no"}.get(meta.get("web_search"), "")
+    groups = _by_system_and_judge(rows)
+    for s, rs in sorted(groups.items(), key=lambda kv: -statistics.mean(r["score"] for r in kv[1])):
+        meta_path = OUTPUTS_DIR / rs[0]["system"] / "_meta.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        web = {True: "yes", False: "no"}.get(meta.get("web_search", meta.get("tavily_enabled")), "")  # early runs: tavily_enabled
         j = rs[0]
         out.append(f'| {s} | {statistics.mean(r["score"] for r in rs):.2f} | {len({r["case"] for r in rs})} | '
-                   f'{meta.get("model", "")} | {web} | {j["judge_model"]} v{j["judge_prompt_version"]} |')
+                   f'{meta.get("model") or ""} | {web} | {j["judge_model"]} v{j["judge_prompt_version"]} |')
     return "\n".join(out)

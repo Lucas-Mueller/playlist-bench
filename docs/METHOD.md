@@ -67,7 +67,8 @@ The reasoning comes **before** the score, so the judge thinks it through first. 
 
 **Judge rules:**
 - The judge never sees which system produced the candidate; it is just "Candidate".
-- It uses a strong model from a different family than the one under test, at temperature 0.
+- It uses a strong model at temperature 0.
+- **Known limitation:** the judge (`anthropic/claude-sonnet-5.5`) is from the same family as some systems under test (Claude Sonnet, Opus and Haiku runs), and LLM judges can favour their own family. Read those rows with that in mind.
 - It is told the reference snapshot date, so "latest" is judged relative to that date.
 - It sees only title and artist (no chat message from the system), which keeps comparisons fair across products.
 
